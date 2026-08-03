@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Qwen - TCG Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Qwen TCG Prototype</h1>
+      <div id="status">Not connected</div>
+    </header>
+
+    <section id="lobby">
+      <input id="name" placeholder="Your name" />
+      <button id="connect">Connect</button>
+      <button id="createRoom" disabled>Create Room</button>
+      <input id="roomId" placeholder="Room ID" />
+      <button id="joinRoom" disabled>Join Room</button>
+      <div id="rooms"></div>
+    </section>
+
+    <section id="game" hidden>
+      <div id="gameInfo">
+        <div id="players"></div>
+        <div id="turnInfo"></div>
+      </div>
+      <div id="board">
+        <div id="opponentArea" class="area"></div>
+        <div id="centerArea">
+          <div id="opponentHand" class="hand"></div>
+          <div id="opponentBattle" class="battle"></div>
+          <div id="yourBattle" class="battle"></div>
+          <div id="yourHand" class="hand"></div>
+        </div>
+        <div id="yourArea" class="area"></div>
+      </div>
+      <div id="controls">
+        <button id="endTurn">End Turn</button>
+        <div id="log"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>

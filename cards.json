@@ -1,0 +1,7 @@
+[
+  { "id": "c1", "name": "Grunt", "type":"creature","attack":1,"health":2, "cost":1, "text":"" },
+  { "id": "c2", "name": "Brawler", "type":"creature","attack":3,"health":2, "cost":2, "text":"Charge" },
+  { "id": "c3", "name": "Shieldbearer", "type":"creature","attack":1,"health":4, "cost":2, "text":"Taunt" },
+  { "id": "s1", "name": "Firebolt", "type":"spell","cost":1, "text":"Deal 2 damage to target" },
+  { "id": "s2", "name": "Healing Salve", "type":"spell","cost":1, "text":"Restore 3 health" }
+]
