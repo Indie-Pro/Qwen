@@ -3,23 +3,59 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Qwen - TCG Prototype</title>
+  <title>TCG Prototype - Full Featured</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="app">
     <header>
-      <h1>Qwen TCG Prototype</h1>
-      <div id="status">Not connected</div>
+      <h1>⚔️ TCG Battle Arena ⚔️</h1>
+      <div id="status" class="disconnected">Not connected</div>
     </header>
 
     <section id="lobby">
-      <input id="name" placeholder="Your name" />
-      <button id="connect">Connect</button>
-      <button id="createRoom" disabled>Create Room</button>
-      <input id="roomId" placeholder="Room ID" />
-      <button id="joinRoom" disabled>Join Room</button>
-      <div id="rooms"></div>
+      <div class="lobby-section">
+        <h2>Player Setup</h2>
+        <input id="name" placeholder="Your name" value="Player1" />
+        <button id="connect">Connect to Server</button>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Create or Join Game</h2>
+        <button id="createRoom" disabled>Create Custom Room</button>
+        <input id="roomId" placeholder="Room ID" />
+        <button id="joinRoom" disabled>Join Room</button>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Matchmaking</h2>
+        <button id="findMatch" disabled>Find Match</button>
+        <button id="cancelMatchmaking" disabled>Cancel</button>
+        <div id="matchmakingStatus" hidden>
+          <span class="spinner">🔄</span> Looking for opponent...
+        </div>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Practice Mode</h2>
+        <button id="startBotGame" disabled>Play vs Bot</button>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Available Rooms</h2>
+        <div id="rooms"></div>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Collection & History</h2>
+        <input id="deckNameInput" placeholder="Deck name" />
+        <button id="saveDeckBtn">Save Current Deck</button>
+        <button id="loadDecksBtn">Load Saved Decks</button>
+        <button id="matchLogsBtn">View Match History</button>
+        <button id="reconnectBtn">Reconnect to Game</button>
+        <div id="deckListContainer"></div>
+        <div id="matchLogsContainer"></div>
+      </div>
     </section>
 
     <section id="game" hidden>
@@ -27,21 +63,41 @@
         <div id="players"></div>
         <div id="turnInfo"></div>
       </div>
+
       <div id="board">
-        <div id="opponentArea" class="area"></div>
-        <div id="centerArea">
+        <div id="opponentArea" class="area opponent-area">
+          <div class="hero-zone">
+            <div class="hero-avatar">🧙</div>
+            <div class="hero-name">Opponent</div>
+          </div>
           <div id="opponentHand" class="hand"></div>
           <div id="opponentBattle" class="battle"></div>
+        </div>
+
+        <div id="centerArea">
+          <div id="targetingIndicator" hidden class="targeting-indicator"></div>
+        </div>
+
+        <div id="yourArea" class="area your-area">
           <div id="yourBattle" class="battle"></div>
           <div id="yourHand" class="hand"></div>
+          <div class="hero-zone">
+            <div class="hero-avatar">🧙‍♂️</div>
+            <div class="hero-name">You</div>
+          </div>
         </div>
-        <div id="yourArea" class="area"></div>
       </div>
+
       <div id="controls">
-        <button id="endTurn">End Turn</button>
+        <div class="control-buttons">
+          <button id="endTurn" class="btn-primary">End Turn</button>
+          <button id="heroPowerBtn" class="btn-secondary">Hero Power (2💎)</button>
+        </div>
         <div id="log"></div>
       </div>
     </section>
+
+    <div id="tooltip" hidden class="tooltip"></div>
   </div>
 
   <script src="client.js"></script>
