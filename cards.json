@@ -1,0 +1,11 @@
+[
+  { "id": "c1", "name": "Grunt", "type": "creature", "attack": 1, "health": 2, "cost": 1, "text": "" },
+  { "id": "c2", "name": "Brawler", "type": "creature", "attack": 3, "health": 2, "cost": 2, "text": "Charge", "charge": true },
+  { "id": "c3", "name": "Shieldbearer", "type": "creature", "attack": 1, "health": 4, "cost": 2, "text": "Taunt", "taunt": true },
+  { "id": "c4", "name": "Archer", "type": "creature", "attack": 2, "health": 3, "cost": 3, "text": "" },
+  { "id": "c5", "name": "Knight", "type": "creature", "attack": 3, "health": 3, "cost": 4, "text": "" },
+  { "id": "c6", "name": "Golem", "type": "creature", "attack": 4, "health": 5, "cost": 5, "text": "Taunt", "taunt": true },
+  { "id": "c7", "name": "Warchief", "type": "creature", "attack": 5, "health": 4, "cost": 6, "text": "" },
+  { "id": "s1", "name": "Firebolt", "type": "spell", "cost": 1, "text": "Deal 3 damage to a target" },
+  { "id": "s2", "name": "Healing Salve", "type": "spell", "cost": 1, "text": "Restore 3 health to your hero" }
+]

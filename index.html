@@ -1,0 +1,138 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TCG Prototype - Full Featured</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>⚔️ TCG Battle Arena ⚔️</h1>
+      <div class="header-right">
+        <div id="status" class="disconnected">Not connected</div>
+        <button id="muteBtn" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <section id="lobby">
+      <div class="lobby-section">
+        <h2>Player Setup</h2>
+        <input id="name" placeholder="Your name" value="Player1" />
+        <button id="connect">Connect to Server</button>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Choose Your Hero</h2>
+        <p class="hero-picker-hint">Your class power (2💎): pick a hero to see its power in action.</p>
+        <div id="heroPicker">
+          <button class="hero-option" data-class="mage" title="Deal 3 damage to the enemy hero">
+            <span class="hero-option-emoji">🔥</span>
+            <span class="hero-option-name">Fireblast</span>
+            <span class="hero-option-desc">Deal 3 damage to the enemy hero</span>
+          </button>
+          <button class="hero-option" data-class="priest" title="Restore 3 health to your hero">
+            <span class="hero-option-emoji">💚</span>
+            <span class="hero-option-name">Restoration</span>
+            <span class="hero-option-desc">Restore 3 health to your hero</span>
+          </button>
+          <button class="hero-option" data-class="scholar" title="Draw a card">
+            <span class="hero-option-emoji">📖</span>
+            <span class="hero-option-name">Insight</span>
+            <span class="hero-option-desc">Draw a card</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Create or Join Game</h2>
+        <button id="createRoom" disabled>Create Custom Room</button>
+        <input id="roomId" placeholder="Room ID" />
+        <button id="joinRoom" disabled>Join Room</button>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Matchmaking</h2>
+        <button id="findMatch" disabled>Find Match</button>
+        <button id="cancelMatchmaking" disabled>Cancel</button>
+        <div id="matchmakingStatus" hidden>
+          <span class="spinner">🔄</span> Looking for opponent...
+        </div>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Practice Mode</h2>
+        <button id="startBotGame" disabled>Play vs Bot</button>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Available Rooms</h2>
+        <div id="rooms"></div>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Collection & History</h2>
+        <input id="deckNameInput" placeholder="Deck name" />
+        <button id="saveDeckBtn">Save Current Deck</button>
+        <button id="loadDecksBtn">Load Saved Decks</button>
+        <button id="matchLogsBtn">View Match History</button>
+        <button id="reconnectBtn">Reconnect to Game</button>
+        <div id="deckListContainer"></div>
+        <div id="matchLogsContainer"></div>
+      </div>
+    </section>
+
+    <section id="game" hidden>
+      <div id="gameInfo">
+        <div id="players"></div>
+        <div id="turnInfo"></div>
+      </div>
+
+      <div id="board">
+        <div id="opponentArea" class="area opponent-area">
+          <div class="hero-zone">
+            <div class="hero-avatar">🧙</div>
+            <div class="hero-name">Opponent</div>
+          </div>
+          <div id="opponentHand" class="hand"></div>
+          <div id="opponentBattle" class="battle"></div>
+        </div>
+
+        <div id="centerArea">
+          <div id="targetingIndicator" hidden class="targeting-indicator"></div>
+        </div>
+
+        <div id="yourArea" class="area your-area">
+          <div id="yourBattle" class="battle"></div>
+          <div id="yourHand" class="hand"></div>
+          <div class="hero-zone">
+            <div class="hero-avatar">🧙‍♂️</div>
+            <div class="hero-name">You</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="controls">
+        <div class="control-buttons">
+          <button id="endTurn" class="btn-primary">End Turn</button>
+          <button id="heroPowerBtn" class="btn-secondary">Hero Power (2💎)</button>
+        </div>
+        <div id="log"></div>
+      </div>
+
+      <div id="gameOverBanner" hidden>
+        <div class="game-over-title" id="gameOverTitle"></div>
+        <div class="game-over-sub" id="gameOverSub"></div>
+        <button id="gameOverClose">Back to Lobby</button>
+      </div>
+    </section>
+
+    <div id="fxLayer"></div>
+    <canvas id="fxCanvas"></canvas>
+    <div id="tooltip" hidden class="tooltip"></div>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>

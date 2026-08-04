@@ -1,0 +1,14 @@
+{
+  "name": "qwen-tcg-prototype",
+  "version": "0.1.0",
+  "description": "Multiplayer TCG prototype - WebSocket server + browser client",
+  "main": "src/server/index.js",
+  "scripts": {
+    "start": "node src/server/index.js",
+    "start:legacy": "node server.js"
+  },
+  "dependencies": {
+    "uuid": "^9.0.0",
+    "ws": "^8.0.0"
+  }
+}
