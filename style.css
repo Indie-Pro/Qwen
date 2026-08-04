@@ -71,6 +71,7 @@ header h1 { margin: 0; font-size: 1.8em; }
 
 /* Game Board */
 #game { 
+  position: relative;
   background: rgba(255,255,255,0.02); 
   padding: 16px; 
   border-radius: 12px;
@@ -413,6 +414,51 @@ button:disabled {
   to { transform: rotate(360deg); }
 }
 
+/* ---------- Hero picker (lobby) ---------- */
+.hero-picker-hint { color: #94a3b8; font-size: 0.9em; margin: 0 0 12px; }
+
+#heroPicker {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-option {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+  border: 2px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.hero-option:hover {
+  transform: translateY(-3px);
+  border-color: rgba(96, 165, 250, 0.6);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.hero-option.selected {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+}
+
+.hero-option-emoji { font-size: 2em; }
+.hero-option-name { font-weight: 700; font-size: 1.05em; color: #fff; }
+.hero-option-desc { font-size: 0.8em; color: #94a3b8; }
+
+/* Class tag shown next to hero names in-game */
+.hero-name-line { display: inline-flex; flex-direction: column; gap: 2px; line-height: 1.2; }
+.class-tag { font-size: 0.72em; font-weight: 700; opacity: 0.95; }
+
 /* Deck & Match Log Items */
 .deck-item, .match-log-item {
   background: rgba(255,255,255,0.05);
@@ -435,4 +481,241 @@ input {
 input:focus {
   outline: none;
   border-color: #60a5fa;
+}
+
+/* ---------- Header extras ---------- */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#muteBtn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.15em;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+#muteBtn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.05);
+  background: rgba(255,255,255,0.16);
+}
+
+/* ---------- FX layer (floating numbers, ghosts, bursts) ---------- */
+#fxLayer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  overflow: hidden;
+}
+
+#fxCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 895; /* above the board, below the floating-number layer */
+}
+
+.fx-float {
+  position: absolute;
+  font-weight: 800;
+  font-size: 24px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.9), 0 0 4px rgba(0,0,0,0.5);
+  will-change: transform, opacity;
+  transform: translate(-50%, -50%);
+  user-select: none;
+}
+.fx-float.dmg {
+  color: #ff5252;
+}
+.fx-float.heal {
+  color: #69f0ae;
+}
+.fx-float.spell {
+  color: #40c4ff;
+}
+.fx-float.hero-dmg {
+  color: #ff7043;
+  font-size: 30px;
+}
+.fx-float.crit {
+  color: #ff2d2d;
+  font-size: 40px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 14px rgba(255, 45, 45, 0.95), 0 0 40px rgba(255, 45, 45, 0.5), 0 2px 8px rgba(0,0,0,0.9);
+}
+
+.fx-burst {
+  position: absolute;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.9);
+  will-change: transform, opacity;
+  transform: translate(-50%, -50%);
+}
+.fx-burst.spell {
+  border-color: rgba(64, 196, 255, 0.9);
+}
+.fx-burst.heal {
+  border-color: rgba(105, 240, 174, 0.9);
+}
+.fx-burst.crit-burst {
+  border-color: rgba(255, 45, 45, 0.95);
+  border-width: 4px;
+  box-shadow: 0 0 20px rgba(255, 45, 45, 0.7);
+}
+
+.fx-draw-card {
+  position: absolute;
+  width: 60px;
+  height: 84px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #1e3a5f 0%, #0f172a 100%);
+  border: 2px solid rgba(96, 165, 250, 0.5);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  will-change: transform, opacity;
+}
+.fx-draw-card::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(96, 165, 250, 0.15),
+    rgba(96, 165, 250, 0.15) 6px,
+    rgba(96, 165, 250, 0.3) 6px,
+    rgba(96, 165, 250, 0.3) 12px
+  );
+}
+
+.fx-death {
+  position: absolute;
+  border-radius: 10px;
+  will-change: transform, opacity;
+}
+
+/* ---------- Game-over banner ---------- */
+#gameOverBanner {
+  position: absolute;
+  inset: 0;
+  z-index: 1000; /* above #fxCanvas (895) and #fxLayer (900) so particles never paint over it */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: rgba(10, 12, 28, 0.88);
+  backdrop-filter: blur(8px);
+  border-radius: 12px;
+  animation: fade-in 0.35s ease-out;
+}
+#gameOverBanner[hidden] {
+  display: none;
+}
+#gameOverBanner.win .game-over-title { color: #fbbf24; text-shadow: 0 0 24px rgba(251,191,36,0.7); }
+#gameOverBanner.lose .game-over-title { color: #ef4444; text-shadow: 0 0 24px rgba(239,68,68,0.7); }
+.game-over-title { font-size: 2.6em; font-weight: 800; }
+.game-over-sub { font-size: 1.15em; color: #cbd5e1; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Shake for hero hits */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.board-shake { animation: shake 0.35s ease-in-out; }
+
+/* Intense shake when a creature lands a lethal blow */
+@keyframes shake-intense {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  12% { transform: translate(-15px, 5px) rotate(-0.7deg); }
+  28% { transform: translate(13px, -7px) rotate(0.6deg); }
+  44% { transform: translate(-10px, 5px) rotate(-0.5deg); }
+  60% { transform: translate(9px, -4px) rotate(0.4deg); }
+  76% { transform: translate(-5px, 3px) rotate(-0.2deg); }
+  90% { transform: translate(3px, -2px) rotate(0.1deg); }
+}
+.board-shake-intense { animation: shake-intense 0.6s ease-in-out; }
+
+/* Hero zone flash on damage */
+@keyframes hero-flash {
+  0% { background: rgba(255, 80, 80, 0.55); box-shadow: 0 0 30px rgba(255,80,80,0.8); }
+  100% { background: rgba(0,0,0,0.2); box-shadow: none; }
+}
+.hero-flash { animation: hero-flash 0.45s ease-out; }
+.hero-flash-heal {
+  animation: hero-flash-heal 0.45s ease-out;
+}
+@keyframes hero-flash-heal {
+  0% { background: rgba(105, 240, 174, 0.5); box-shadow: 0 0 30px rgba(105,240,174,0.8); }
+  100% { background: rgba(0,0,0,0.2); box-shadow: none; }
+}
+
+/* Card played: summon pop */
+@keyframes summon {
+  0% { transform: scale(0.3) translateY(30px); opacity: 0; }
+  60% { transform: scale(1.12) translateY(-6px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.fx-summon { animation: summon 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Attack lunge */
+@keyframes lunge {
+  0%, 100% { transform: translate(0, 0); }
+  40% { transform: translate(var(--lunge-x, 0), var(--lunge-y, -40px)) scale(1.08); }
+}
+.fx-lunge { animation: lunge 0.4s ease-in-out; }
+
+/* Damage flash on a creature card */
+@keyframes hit-flash {
+  0% { filter: brightness(2.2) saturate(2); box-shadow: 0 0 24px rgba(255,80,80,0.9); }
+  100% { filter: brightness(1) saturate(1); box-shadow: none; }
+}
+.fx-hit { animation: hit-flash 0.4s ease-out; }
+
+/* Creature death */
+@keyframes death {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+  40% { transform: scale(1.15) rotate(3deg); opacity: 1; filter: brightness(1.6); }
+  100% { transform: scale(0.2) rotate(-8deg) translateY(-14px); opacity: 0; filter: brightness(0.4); }
+}
+.fx-death-anim { animation: death 0.55s ease-in forwards; }
+
+/* Turn banner pulse (new turn) */
+@keyframes turn-pulse {
+  0% { transform: scale(0.8); opacity: 0; }
+  20% { transform: scale(1.1); opacity: 1; }
+  40% { transform: scale(1); }
+  100% { transform: scale(1); opacity: 0; }
+}
+.turn-flash { animation: turn-pulse 1.2s ease-out forwards; }
+
+/* Slow-motion death beat */
+.slowmo {
+  filter: saturate(0.55) brightness(0.8);
+  transition: filter 0.3s ease;
+}
+.fx-slowmo-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(180, 20, 20, 0.5) 100%);
+  animation: slowmo-vignette 0.9s ease-in-out forwards;
+}
+@keyframes slowmo-vignette {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
 }

@@ -1,6 +1,7 @@
-```
 # Dependencies
 node_modules/
 # Package lock
 package-lock.json
-```
+# Runtime artifacts
+server.log
+data/

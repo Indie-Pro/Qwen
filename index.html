@@ -10,7 +10,10 @@
   <div id="app">
     <header>
       <h1>⚔️ TCG Battle Arena ⚔️</h1>
-      <div id="status" class="disconnected">Not connected</div>
+      <div class="header-right">
+        <div id="status" class="disconnected">Not connected</div>
+        <button id="muteBtn" title="Toggle sound" aria-label="Toggle sound">🔊</button>
+      </div>
     </header>
 
     <section id="lobby">
@@ -18,6 +21,28 @@
         <h2>Player Setup</h2>
         <input id="name" placeholder="Your name" value="Player1" />
         <button id="connect">Connect to Server</button>
+      </div>
+
+      <div class="lobby-section">
+        <h2>Choose Your Hero</h2>
+        <p class="hero-picker-hint">Your class power (2💎): pick a hero to see its power in action.</p>
+        <div id="heroPicker">
+          <button class="hero-option" data-class="mage" title="Deal 3 damage to the enemy hero">
+            <span class="hero-option-emoji">🔥</span>
+            <span class="hero-option-name">Fireblast</span>
+            <span class="hero-option-desc">Deal 3 damage to the enemy hero</span>
+          </button>
+          <button class="hero-option" data-class="priest" title="Restore 3 health to your hero">
+            <span class="hero-option-emoji">💚</span>
+            <span class="hero-option-name">Restoration</span>
+            <span class="hero-option-desc">Restore 3 health to your hero</span>
+          </button>
+          <button class="hero-option" data-class="scholar" title="Draw a card">
+            <span class="hero-option-emoji">📖</span>
+            <span class="hero-option-name">Insight</span>
+            <span class="hero-option-desc">Draw a card</span>
+          </button>
+        </div>
       </div>
 
       <div class="lobby-section">
@@ -95,8 +120,16 @@
         </div>
         <div id="log"></div>
       </div>
+
+      <div id="gameOverBanner" hidden>
+        <div class="game-over-title" id="gameOverTitle"></div>
+        <div class="game-over-sub" id="gameOverSub"></div>
+        <button id="gameOverClose">Back to Lobby</button>
+      </div>
     </section>
 
+    <div id="fxLayer"></div>
+    <canvas id="fxCanvas"></canvas>
     <div id="tooltip" hidden class="tooltip"></div>
   </div>
 
