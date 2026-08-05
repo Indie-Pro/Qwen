@@ -25,7 +25,11 @@ function createPlayer(playerId, name, isBot = false, heroClass = 'mage') {
     maxMana: 0,
     heroHealth: START_HP,
     heroPowerUsed: false,
-    ws: null
+    ws: null,
+    weapon: null,
+    graveyard: [],
+    cardsDrawnThisTurn: 0,
+    comboTriggered: false
   };
 }
 
@@ -48,7 +52,9 @@ function playerState(p, viewerId) {
     maxMana: p.maxMana,
     heroHealth: p.heroHealth,
     heroPowerUsed: p.heroPowerUsed,
-    deckCount: p.deck.length
+    deckCount: p.deck.length,
+    weapon: p.weapon,
+    graveyardCount: p.graveyard.length
   };
 }
 
@@ -98,7 +104,11 @@ function initializeCreature(card) {
     ...card,
     canAttack: !!card.charge,
     maxHealth: card.health,
-    taunt: !!card.taunt
+    taunt: !!card.taunt,
+    divineShield: !!card.divineShield,
+    stealth: !!card.stealth,
+    windfury: !!card.windfury,
+    hasAttackedThisTurn: false
   };
 }
 
