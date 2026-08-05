@@ -4,6 +4,8 @@ const START_HP = 20;
 const MAX_MANA = 10;
 const START_HAND = 5;
 const FORFEIT_GRACE_MS = 30000; // window to reconnect after disconnect
+const MAX_MATCH_LOGS = 100; // Limit in-memory logs for performance
+const PERSISTED_LOGS_LIMIT = 50; // Limit persisted logs
 
 // Class hero powers, selectable in the lobby before a match
 const HERO_POWERS = {
@@ -28,6 +30,8 @@ module.exports = {
   MAX_MANA,
   START_HAND,
   FORFEIT_GRACE_MS,
+  MAX_MATCH_LOGS,
+  PERSISTED_LOGS_LIMIT,
   HERO_POWERS,
   BOT_CLASSES,
   sanitizeClass

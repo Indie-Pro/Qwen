@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Import modular components
-const { START_HAND, FORFEIT_GRACE_MS } = require('../shared/constants');
+const { START_HAND, FORFEIT_GRACE_MS, MAX_MATCH_LOGS, PERSISTED_LOGS_LIMIT } = require('../shared/constants');
 const { createPlayer, drawDeck, drawCard, buildRoomState } = require('./gameState');
 const { createRoom, findRoomByPlayerId, findPlayer, opponentOf, joinRoom, createBotGame } = require('./roomManager');
 const { send, addMatchLog, endTurn, useHeroPower, playCard, attack } = require('./actions');
@@ -52,13 +52,31 @@ for (const [id, list] of Object.entries(persistedDecks)) {
 }
 
 // ---------- broadcast helpers ----------
+// Cache for room list broadcast to avoid redundant serialization
+let cachedRoomList = null;
+let cacheTimestamp = 0;
+const CACHE_TTL_MS = 100; // Cache valid for 100ms
+
 function broadcastRooms() {
+  const now = Date.now();
+  
+  // Return cached version if still valid (prevents redundant serialization during rapid updates)
+  if (cachedRoomList && (now - cacheTimestamp) < CACHE_TTL_MS) {
+    wss.clients.forEach(c => send(c, 'rooms', { rooms: cachedRoomList }));
+    return;
+  }
+  
+  // Build fresh room list
   const list = Array.from(rooms.values()).map(r => ({
     id: r.id,
     playerCount: r.players.length,
     players: r.players.map(p => p.name),
     hasBot: r.players.some(p => p.isBot)
   }));
+  
+  cachedRoomList = list;
+  cacheTimestamp = now;
+  
   wss.clients.forEach(c => send(c, 'rooms', { rooms: list }));
 }
 
@@ -150,7 +168,14 @@ function endGame(room, winner, loser, reason) {
     reason, 
     createdAt: new Date().toISOString() 
   });
-  saveJson('match_logs.json', matchLogs.slice(-50));
+  
+  // Trim in-memory logs to prevent memory bloat
+  if (matchLogs.length > MAX_MATCH_LOGS) {
+    matchLogs.splice(0, matchLogs.length - MAX_MATCH_LOGS);
+  }
+  
+  // Persist only recent logs
+  saveJson('match_logs.json', matchLogs.slice(-PERSISTED_LOGS_LIMIT));
   rooms.delete(room.id);
   broadcastRooms();
 }
@@ -344,7 +369,8 @@ function handleGetDeck(playerId) {
 function handleGetMatchLogs(playerId) {
   const room = findRoomByPlayerId(rooms, playerId);
   const ws = room ? findPlayer(room, playerId).ws : null;
-  send(ws, 'matchLogs', { logs: matchLogs.slice(-20) });
+  // Return only recent logs for better performance
+  send(ws, 'matchLogs', { logs: matchLogs.slice(-Math.min(20, matchLogs.length)) });
 }
 
 // ---------- WebSocket connection handler ----------
