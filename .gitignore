@@ -1,4 +1,20 @@
 ```
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Editors
+.vscode/
+.idea/
+
 # Python
 __pycache__/
 *.pyc
@@ -8,27 +24,51 @@ __pycache__/
 env/
 venv/
 .venv/
-.ENV
-.ENV.local
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 
 # Build artifacts
-build/
 dist/
+build/
 *.egg-info/
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.o
+*.a
+*.obj
 
-# Logs
-*.log
+# Compression
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
 
-# Temporary files
-*.tmp
-*.swp
-*~
+# System files
 .DS_Store
 Thumbs.db
-
-# VS Code
-.vscode/
-
-# Generated assets (if needed)
-generated/
 ```

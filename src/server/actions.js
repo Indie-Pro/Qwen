@@ -23,7 +23,10 @@ function send(ws, type, payload) {
  */
 function addMatchLog(matchLogs, roomId, message) {
   matchLogs.push({ roomId, message, createdAt: new Date().toISOString() });
-  if (matchLogs.length > 200) matchLogs.splice(0, matchLogs.length - 200);
+  // Trim logs to prevent memory bloat - keep only recent entries
+  if (matchLogs.length > 100) {
+    matchLogs.splice(0, matchLogs.length - 100);
+  }
 }
 
 /**
